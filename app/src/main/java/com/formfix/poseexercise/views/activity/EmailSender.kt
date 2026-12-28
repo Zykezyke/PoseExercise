@@ -1,3 +1,4 @@
+import com.formfix.poseexercise.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -15,8 +16,8 @@ class EmailSender {
     companion object {
         private const val HOST = "smtp.gmail.com"
         private const val PORT = "465"
-        private const val EMAIL = "formfixteam@gmail.com"  // Replace with your email
-        private const val PASSWORD = "REMOVED_GMAIL_APP_PASSWORD"   // Replace with your app password
+        private const val EMAIL = BuildConfig.SMTP_EMAIL
+        private const val PASSWORD = BuildConfig.SMTP_PASSWORD
 
         fun sendOTPEmail(recipientEmail: String, otp: String, name:String, callback: (Boolean) -> Unit) {
             CoroutineScope(Dispatchers.IO).launch {

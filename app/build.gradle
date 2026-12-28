@@ -38,6 +38,11 @@ android {
 
         def geminiApiKey = localProperties.getProperty("GEMINI_API_KEY", "default_key")
         buildConfigField "String", "GEMINI_API_KEY", "\"$geminiApiKey\""
+
+        def smtpEmail = localProperties.getProperty("SMTP_EMAIL", "")
+        def smtpPassword = localProperties.getProperty("SMTP_PASSWORD", "")
+        buildConfigField "String", "SMTP_EMAIL", "\"$smtpEmail\""
+        buildConfigField "String", "SMTP_PASSWORD", "\"$smtpPassword\""
     }
 
     buildTypes {
