@@ -22,13 +22,13 @@ The code for steps 2 to 4 is in [`posedetector/classification`](app/src/main/jav
 
 ## My part
 
-I'm [Zyke Victoria](https://zrvictoria.com), the project manager and one of the developers. I worked on pose recognition, repetition counting and form estimation, refined features, prepared the documentation, and deployed the app and its promotional website. My teammates are credited on the app's About screen.
+I'm [Zyke Victoria](https://zrvictoria.com), the project manager and one of the developers. I worked on adapting the pose recognition, repetition counting and form estimation to our app, refined features, prepared the documentation, and deployed the app and its promotional website. My teammates are credited on the app's About screen.
 
 ## Built with
 
 Kotlin, Java, CameraX, ML Kit pose detection, Firebase Authentication, Firebase Realtime Database and the Gemini API. We also used OpenCV during development to gather movement data. It isn't part of the app's code.
 
-The pose classification code is adapted from Google's ML Kit sample, which uses the Apache License 2.0. So does this repository. See [LICENSE.txt](LICENSE.txt).
+FormFix is built on [RepDetect](https://github.com/giaongo/RepDetect), an open-source workout app, and its pose classification code comes from Google's ML Kit sample. Both use the Apache License 2.0, and so does this repository. See [LICENSE.txt](LICENSE.txt).
 
 ## Configuration
 
