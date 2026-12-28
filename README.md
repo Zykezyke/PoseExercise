@@ -28,7 +28,7 @@ I'm [Zyke Victoria](https://zrvictoria.com), the project manager and one of the 
 
 Kotlin, Java, CameraX, ML Kit pose detection, Firebase Authentication, Firebase Realtime Database and the Gemini API. We also used OpenCV during development to gather movement data. It isn't part of the app's code.
 
-The app builds on RepDetect, an open-source workout app, and on Google's ML Kit pose classification sample. Both use the Apache License 2.0, and so does this repository. See [LICENSE.txt](LICENSE.txt).
+The pose classification code is adapted from Google's ML Kit sample, which uses the Apache License 2.0. So does this repository. See [LICENSE.txt](LICENSE.txt).
 
 ## Configuration
 
