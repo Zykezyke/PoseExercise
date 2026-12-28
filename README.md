@@ -7,7 +7,7 @@ It was a four-person capstone project at the University of Santo Tomas in 2024, 
 ## What it does
 
 - Recognizes push-ups, squats, lunges, sit-ups and jumping jacks, and counts each repetition.
-- Shows a color and a percentage for how closely each repetition matches the reference poses.
+- Shows a color and a percentage as a guide to your form on each repetition.
 - Shows a summary after the workout, with short feedback that is also read aloud.
 - Has a weekly planner, workout reminders, a timer, a journal of past workouts and a BMI calculator.
 
@@ -20,6 +20,19 @@ It was a four-person capstone project at the University of Santo Tomas in 2024, 
 
 The code for steps 2 to 4 is in [`posedetector/classification`](app/src/main/java/com/formfix/poseexercise/posedetector/classification).
 
+## Built on RepDetect
+
+FormFix started from [RepDetect](https://github.com/giaongo/RepDetect), an open-source workout app by Chi Nguyen, Giao Ngo, Suraj Rana Bhat and Shilpa Singh Yadav. The camera workout screen, the pose classification and repetition counting, and most of the pose samples come from there. RepDetect's classification code is in turn based on Google's ML Kit sample.
+
+Our team changed and added:
+
+- Jumping jacks, with their own pose samples. We removed the exercises we didn't use.
+- A form percentage on every repetition, and written and spoken feedback after a workout.
+- Accounts, and workouts saved online with Firebase instead of only on the phone.
+- The weekly planner, reminders, timer, journal and BMI calculator.
+
+RepDetect and Google's sample use the Apache License 2.0, and so does this repository. See [LICENSE.txt](LICENSE.txt).
+
 ## My part
 
 I'm [Zyke Victoria](https://zrvictoria.com), the project manager and one of the developers. I worked on adapting the pose recognition, repetition counting and form estimation to our app, refined features, prepared the documentation, and deployed the app and its promotional website. My teammates are credited on the app's About screen.
@@ -27,8 +40,6 @@ I'm [Zyke Victoria](https://zrvictoria.com), the project manager and one of the 
 ## Built with
 
 Kotlin, Java, CameraX, ML Kit pose detection, Firebase Authentication, Firebase Realtime Database and the Gemini API. We also used OpenCV during development to gather movement data. It isn't part of the app's code.
-
-FormFix is built on [RepDetect](https://github.com/giaongo/RepDetect), an open-source workout app, and its pose classification code comes from Google's ML Kit sample. Both use the Apache License 2.0, and so does this repository. See [LICENSE.txt](LICENSE.txt).
 
 ## Configuration
 
