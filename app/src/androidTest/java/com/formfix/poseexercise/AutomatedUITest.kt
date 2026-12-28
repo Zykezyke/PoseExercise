@@ -3,17 +3,14 @@ package com.formfix.poseexercise
 import android.content.Context
 import android.content.Intent
 import androidx.test.core.app.ApplicationProvider
-import androidx.test.espresso.Espresso.onView
-import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers
-import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
-import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 import org.hamcrest.CoreMatchers
+import org.junit.Assert.assertNotNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.Before
@@ -54,17 +51,22 @@ class AutomatedUITest {
     }
 
     @Test
-    fun onBoardingTest() {
-        // Wait until the onboarding fragment displays or time out after 10s
-        device.wait(Until.hasObject(By.res("com.formfix.poseexercise:id/onboardingLayout")),10000)
-        // Click on the next button
-        device.findObject(By.res("com.formfix.poseexercise:id/nextButton")).click()
-        // Wait until the second onboarding fragment displays or time out after 10s
-        onView(withText("Elevate Your Workout Experience")).check(matches(isDisplayed()))
-        // Click on the next button
-        device.findObject(By.res("com.formfix.poseexercise:id/nextButton")).click()
-        // Wait until the third onboarding fragment displays or time out after 10s
-        onView(withText("Hassle-Free Repetition Tracking")).check(matches(isDisplayed()))
+    fun opensOnLoginWhenSignedOut() {
+        assertNotNull("Login button", waitFor("btnLogin"))
+        assertNotNull("Email field", waitFor("etUsername"))
+        assertNotNull("Password field", waitFor("etPassword"))
     }
+
+    @Test
+    fun signUpLinkOpensSignUp() {
+        val signUpLink = waitFor("tvSignUp")
+        assertNotNull("Sign up link", signUpLink)
+        signUpLink.click()
+        assertNotNull("Sign up button", waitFor("btnSignUp"))
+    }
+
+    // Waits up to 10 seconds for a view with this id
+    private fun waitFor(id: String) =
+        device.wait(Until.findObject(By.res("com.formfix.poseexercise:id/$id")), 10000)
 
 }
