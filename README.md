@@ -22,12 +22,14 @@ The code for steps 2 to 4 is in [`posedetector/classification`](app/src/main/jav
 
 ## Built on RepDetect
 
-FormFix started from [RepDetect](https://github.com/giaongo/RepDetect), an open-source workout app by Chi Nguyen, Giao Ngo, Suraj Rana Bhat and Shilpa Singh Yadav. The camera workout screen, the pose classification and repetition counting, and most of the pose samples come from there. RepDetect's classification code is in turn based on Google's ML Kit sample.
+FormFix started from [RepDetect](https://github.com/giaongo/RepDetect), an open-source workout app by Chi Nguyen, Giao Ngo, Suraj Rana Bhat and Shilpa Singh Yadav. The base of the camera workout screen, the pose matching and repetition counting method, and most of the pose samples come from there. RepDetect's pose matching is in turn based on Google's ML Kit sample.
 
 Our team changed and added:
 
-- Jumping jacks, with their own pose samples. We removed the exercises we didn't use.
-- A form percentage on every repetition, and written and spoken feedback after a workout.
+- Reworked pose recognition. It compares you only with the exercises in your plan and a neutral standing pose, where RepDetect also always checks squats, lunges and yoga poses.
+- Jumping jacks, with their own pose samples.
+- A form percentage on every repetition. RepDetect shows one only for yoga poses.
+- Written and spoken feedback after a workout.
 - Accounts, and workouts saved online with Firebase instead of only on the phone.
 - The weekly planner, reminders, timer, journal and BMI calculator.
 
@@ -35,7 +37,7 @@ RepDetect and Google's sample use the Apache License 2.0, and so does this repos
 
 ## My part
 
-I'm [Zyke Victoria](https://zrvictoria.com), the project manager and one of the developers. I worked on adapting the pose recognition, repetition counting and form estimation to our app, refined features, prepared the documentation, and deployed the app and its promotional website. My teammates are credited on the app's About screen.
+I'm [Zyke Victoria](https://zrvictoria.com), the project manager and one of the developers. I reworked the pose recognition for our exercises and added the form percentage to every repetition. I also refined features, prepared the documentation, and deployed the app and its promotional website. My teammates are credited on the app's About screen.
 
 ## Built with
 
